@@ -93,3 +93,24 @@ class TestBooksCollector:
         collector.add_new_book("Книга")
         collector.add_book_in_favorites("Книга")
         assert collector.get_list_of_favorites_books() == ["Книга"]
+
+    #ДОБАВЛЕНО тест10 - позитивные проверки границ имени книги (длина 1 и 40)
+    @pytest.mark.parametrize("valid_name", ["A", "B" * 40])
+    def test_add_new_book_valid_boundary_names(self, valid_name):
+        collector = BooksCollector()
+        collector.add_new_book(valid_name)
+        assert valid_name in collector.get_books_genre()
+
+    #ДОБАВЛЕНО тест11 - повторное добавление книги в коллекцию
+    def test_add_new_book_duplicate(self):
+        collector = BooksCollector()
+        collector.add_new_book("Дубль")
+        collector.add_new_book("Дубль")
+        assert len(collector.get_books_genre()) == 1
+        assert "Дубль" in collector.get_books_genre()
+
+    #ДОБАВЛЕНО тест12: добавление в избранное книги, которой нет в коллекции
+    def test_add_book_in_favorites_book_not_in_collection(self):
+        collector = BooksCollector()
+        collector.add_book_in_favorites("Несуществующая книга")
+        assert collector.get_list_of_favorites_books() == []
